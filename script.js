@@ -164,11 +164,6 @@ setTimeout(() => window.scrollTo(0, 0), 400);
 
 // ============ GALLERY SLIDESHOW ============
 const galleryPhotos = [
-  { src: 'assets/gallery/gallery-78.jpg', alt: 'Friends enjoying live music on the patio at Yesterdays Bar & Grill' },
-  { src: 'assets/gallery/gallery-77.jpg', alt: 'Regulars at the bar at Yesterdays Bar & Grill' },
-  { src: 'assets/gallery/gallery-76.jpg', alt: 'Friends playing Singo on the patio at Yesterdays Bar & Grill' },
-  { src: 'assets/gallery/gallery-74.jpg', alt: 'Queen of Hearts Raffle winner holding the queen of hearts card at Yesterdays Bar & Grill' },
-  { src: 'assets/gallery/gallery-75.jpg', alt: 'Group of friends at a booth table at Yesterdays Bar & Grill' },
   { src: 'assets/gallery/gallery-60.jpeg', alt: 'Pool hall with multiple tables at Yesterdays Bar & Grill' },
   { src: 'assets/gallery/gallery-62.png', alt: 'Yesterdays staff smiling with liquor bottles on the patio' },
   { src: 'assets/gallery/gallery-63.jpg', alt: 'Queen of Hearts Raffle flyer, every Sunday 1-4pm' },
@@ -179,10 +174,8 @@ const galleryPhotos = [
   { src: 'assets/gallery/gallery-70.jpg', alt: 'Chris Helms live music flyer at Yesterdays Bar & Grill' },
   { src: 'assets/gallery/gallery-14.png', alt: 'Karbach Brewing sign with weekly specials' },
   { src: 'assets/gallery/gallery-41.png', alt: 'Vendor booth with hats and shirts at an outdoor event' },
-  { src: 'assets/gallery/gallery-27.png', alt: 'Crawfish boil with corn and potatoes' },
   { src: 'assets/gallery/gallery-04.png', alt: 'Two Michelob Ultra beers' },
   { src: 'assets/gallery/gallery-45.png', alt: 'Musician playing guitar on stage at an outdoor event' },
-  { src: 'assets/gallery/gallery-30.png', alt: 'Two friends posing by the crawfish boil setup' },
   { src: 'assets/gallery/gallery-19.png', alt: 'Group of friends walking through the patio' },
   { src: 'assets/gallery/gallery-38.png', alt: 'Guests sampling chili entries at a cook-off event' },
   { src: 'assets/gallery/gallery-09.png', alt: 'Bucket of beers on ice' },
@@ -368,7 +361,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 // ============ TODAY'S DEALS POPUP ============
 const dailyDeals = {
-  0: { title: "Sunday Funday", items: ['<b>$10</b> Mimosa Pitcher', '<b>$3</b> Margaritas', '<b>$4.50</b> Bloody Mary', '<b>$1</b> Hotdogs', 'Free pool til 2pm · DJ Rob starts 2pm', 'Shrimp &amp; Crab Boil at 2pm · Crab <b>$33</b>/lb, Shrimp <b>$22</b>/lb, Fixins <b>$3.99</b>', 'Queen of Hearts Raffle 1–4pm · drawing at 4pm'] },
+  0: { title: "Sunday Funday", items: ['<b>$10</b> Mimosa Pitcher', '<b>$3</b> Margaritas', '<b>$4.50</b> Bloody Mary', '<b>$1</b> Hotdogs', 'Free pool til 2pm · DJ Rob starts 2pm', 'Queen of Hearts Raffle 1–4pm · drawing at 4pm'] },
   1: { title: "Singo Night", items: ['<b>$4</b> Domestic Drafts + Freezer Shots', '<b>$2</b> Footlong Corndog', 'Singo (musical bingo) 7–10pm'] },
   2: { title: "Texas Night", items: ['<b>$5</b> Texas Liquor', '<b>$1 off</b> Texas Beer', '<b>$15</b> BOGO Yesterdays Burger', 'Free pool w/ college ID'] },
   3: { title: "Karaoke Night", items: ['<b>$3</b> Wells', '<b>$3.50</b> Domestic Bottles', '<b>½ off</b> Appetizers', 'Karaoke kicks off 8pm'] },
@@ -377,46 +370,6 @@ const dailyDeals = {
   6: { title: "Saturday on the Patio", items: ['Full food & cocktail menu', 'Pool, darts & shuffleboard all day', 'Brunch bar back tomorrow 10am–2pm'] }
 };
 const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-
-// ============ POPUP ANNOUNCEMENTS ============
-// Shows a highlighted announcement at the top of the deals popup, and opens the
-// popup a moment after the page loads (instead of waiting for a scroll) so
-// people see it right away. Each entry only shows on the day(s) listed in `days`
-// (0=Sunday...6=Saturday), and within its start/end date range. If more than one
-// entry matches the same day, the first match wins.
-// To change one: edit the days/dates/text below. To remove one: delete its entry.
-// Dates are YYYY-MM-DD and include both the start and end day.
-const popupAnnouncements = [
-  {
-    start: '2026-09-18',
-    end: '2026-10-18',
-    days: [0], // Sunday only
-    eyebrow: 'NEW',
-    title: 'Shrimp & Crab Boils',
-    text: "Every Sunday at 2pm — come get some!<br><b>Crab $33/lb</b> · <b>Shrimp $22/lb</b> · <b>Fixins $3.99</b>",
-    linkText: 'See the flyer & prices',
-    anchor: 'boilBanner'
-  },
-  {
-    start: '2026-09-01',
-    end: '2027-02-15', // NFL season through the Super Bowl; adjust each year
-    days: [1], // Monday only
-    eyebrow: 'NFL MONDAY',
-    title: 'Dollar Wings',
-    text: "$1 wings during tonight's game — kickoff to final whistle!",
-    linkText: 'See all Daily Deals',
-    anchor: null
-  }
-];
-
-function getActiveAnnouncement() {
-  const n = new Date();
-  const pad = v => String(v).padStart(2, '0');
-  const todayStr = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`;
-  return popupAnnouncements.find(a =>
-    todayStr >= a.start && todayStr <= a.end && a.days.includes(n.getDay())
-  ) || null;
-}
 
 function initDealsPopup() {
   const today = new Date().getDay();
@@ -450,18 +403,6 @@ function initDealsPopup() {
   const fabEl = document.getElementById('dealsFab');
   if (!popupEl) return;
 
-  const announce = getActiveAnnouncement();
-  if (announce) {
-    popupEl.classList.add('deals-popup--promo');
-    document.getElementById('dealsPromoEyebrow').textContent = announce.eyebrow;
-    document.getElementById('dealsPromoTitle').textContent = announce.title;
-    document.getElementById('dealsPromoText').innerHTML = announce.text;
-    const promoLinkEl2 = document.getElementById('dealsPromoLink');
-    promoLinkEl2.textContent = announce.linkText;
-    if (announce.anchor) promoLinkEl2.setAttribute('data-anchor', announce.anchor);
-    else promoLinkEl2.removeAttribute('data-anchor');
-  }
-
   titleEl.textContent = `${dayNames[today]} — ${deal.title}`;
   listEl.innerHTML = deal.items.map(item => `<li>${item}</li>`).join('');
 
@@ -482,8 +423,6 @@ function initDealsPopup() {
 
   closeBtn.addEventListener('click', closePopup);
   linkEl.addEventListener('click', closePopup);
-  const promoLinkEl = document.getElementById('dealsPromoLink');
-  if (promoLinkEl) promoLinkEl.addEventListener('click', closePopup);
   if (tourneyBtn) tourneyBtn.addEventListener('click', closePopup);
   fabEl.addEventListener('click', openPopup);
 
@@ -492,9 +431,6 @@ function initDealsPopup() {
 
   if (alreadySeenToday) {
     fabEl.classList.add('show');
-  } else if (announce) {
-    // announcement running: pop up shortly after the page loads
-    setTimeout(openPopup, 1200);
   } else {
     let triggered = false;
     window.addEventListener('scroll', () => {
@@ -511,7 +447,7 @@ initDealsPopup();
 
 // ============ CALENDAR MODAL ============
 const calendarDayOfWeekInfo = {
-  0: { title: 'Sunday Funday & Queen of Hearts', text: "$10 Mimosa Pitcher, $3 Margaritas, $4.50 Bloody Mary, free pool til 2pm, DJ Rob starts 2pm, Shrimp & Crab Boils at 2pm (crab $33/lb, shrimp $22/lb, fixins $3.99), and the Queen of Hearts Raffle 1–4pm (drawing at 4pm)." },
+  0: { title: 'Sunday Funday & Queen of Hearts', text: "$10 Mimosa Pitcher, $3 Margaritas, $4.50 Bloody Mary, free pool til 2pm, DJ Rob starts 2pm, and the Queen of Hearts Raffle 1–4pm (drawing at 4pm)." },
   1: { title: 'Singo Night & Monday Night Football', text: 'Bingo with a musical twist, 7–10pm, plus MNF wing specials. $1 wings 30 min before kickoff thru end of game, $4 domestic drafts, $4 Fireball/Jäger/Skrewball/Texas Ranger, $2 footlong corndogs.' },
   3: { title: 'Karaoke Night', text: '$3 wells, $3.50 domestic bottles, and half off appetizers all night long.' },
   5: { title: 'Live Music Fridays', text: 'Live music 8–11pm on the patio, plus the full food & cocktail menu all night.' }
@@ -605,7 +541,7 @@ document.addEventListener('keydown', (e) => {
 
 // ============ ABOUT PAGE PHOTO ROTATION (changes weekly) ============
 const aboutPhotoRotation = [
-  { src: 'assets/gallery/gallery-75.jpg', alt: "Group of friends at a booth table at Yesterdays Bar & Grill" },
+  { src: 'assets/gallery/gallery-62.png', alt: "Yesterdays staff smiling with liquor bottles on the patio" },
   { src: 'assets/gallery/gallery-54.png', alt: 'Friends in Texas A&M jerseys sitting outside' },
   { src: 'assets/gallery/gallery-56.png', alt: 'Two friends holding Miller High Life bottles' },
   { src: 'assets/gallery/gallery-55.png', alt: 'Friends at the bar holding bottles' },
@@ -653,88 +589,3 @@ document.addEventListener('keydown', (e) => {
     hiringFlyerLightbox.classList.remove('open');
   }
 });
-
-
-// ============ EVENT FLYERS ============
-// Each flyer shows from today until its event date, then hides itself.
-// placement 'corner' = small tab in the bottom-left corner of every page
-// placement 'popup'  = a "See flyer" button inside the Today's Deals popup
-const eventFlyers = [
-  {
-    // Halloween Spirit Week: takes the corner spot until Sat 10/31, then the chili tab returns
-    placement: 'corner',
-    showFrom: '2026-10-20',
-    showUntil: '2026-10-31',
-    icon: '👻',
-    style: 'spooky',
-    title: 'Spirit Week',
-    date: 'Oct 25 – 31 · see themes',
-    image: 'assets/spirit-week-flyer.jpg',
-    alt: 'Halloween Spirit Week at Yesterdays, Oct 25 to 31: Sunday Jersey Day, Monday Back to the Basics, Tuesday Yesterdays Gone Wild, Wednesday Early 2000s Pop, Thursday Decades Night, Friday Saints and Sinners, Saturday Halloween costumes'
-  },
-  {
-    placement: 'corner',
-    showUntil: '2027-01-16',
-    icon: '🌶️',
-    title: 'Chili Cook-Off',
-    date: 'Sat · Jan 16, 2027',
-    image: 'assets/chili-cookoff-flyer.jpg',
-    alt: '14th Annual Chili Cook-Off at Yesterdays Bar & Grill, January 16, 2027'
-  },
-  {
-    placement: 'popup',
-    showUntil: '2026-11-14',
-    eyebrow: 'Live Music · Free Show',
-    title: 'Sundance Head · Nov 14 · 9pm',
-    image: 'assets/sundance-head-flyer.jpg',
-    alt: 'Sundance Head live at Yesterdays, Saturday November 14, 9pm, free show'
-  }
-];
-
-(function initEventFlyers() {
-  const pad = v => String(v).padStart(2, '0');
-  const n = new Date();
-  const todayStr = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`;
-  const active = place => eventFlyers.find(f => f.placement === place && (!f.showFrom || todayStr >= f.showFrom) && todayStr <= f.showUntil);
-
-  const modal = document.getElementById('flyerModal');
-  const modalImg = document.getElementById('flyerModalImg');
-  let lastFocus = null;
-  function openFlyer(f) {
-    lastFocus = document.activeElement;
-    modalImg.src = f.image;
-    modalImg.alt = f.alt;
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    document.getElementById('flyerModalClose').focus();
-  }
-  function closeFlyer() {
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    if (lastFocus) lastFocus.focus();
-  }
-  document.getElementById('flyerModalClose').addEventListener('click', closeFlyer);
-  document.getElementById('flyerModalBackdrop').addEventListener('click', closeFlyer);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeFlyer(); });
-
-  const corner = active('corner');
-  if (corner) {
-    const tab = document.getElementById('eventTab');
-    document.getElementById('eventTabIcon').textContent = corner.icon || '';
-    document.getElementById('eventTabTitle').textContent = corner.title;
-    document.getElementById('eventTabDate').textContent = corner.date;
-    if (corner.style) tab.classList.add('event-tab--' + corner.style);
-    tab.setAttribute('aria-label', `See the ${corner.title} flyer`);
-    tab.hidden = false;
-    tab.addEventListener('click', () => openFlyer(corner));
-  }
-
-  const inPopup = active('popup');
-  if (inPopup) {
-    const btn = document.getElementById('dealsFlyerBtn');
-    document.getElementById('dealsFlyerEyebrow').textContent = inPopup.eyebrow || '';
-    document.getElementById('dealsFlyerTitle').textContent = inPopup.title;
-    btn.hidden = false;
-    btn.addEventListener('click', () => openFlyer(inPopup));
-  }
-})();
