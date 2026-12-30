@@ -164,6 +164,12 @@ setTimeout(() => window.scrollTo(0, 0), 400);
 
 // ============ GALLERY SLIDESHOW ============
 const galleryPhotos = [
+  { src: 'assets/gallery/gallery-73.jpg', alt: '16th Annual Chili Cook-Off flyer, Saturday January 16' },
+  { src: 'assets/gallery/gallery-74.jpg', alt: 'Sunday Funday flyer with DJ Rob and the Queen of Hearts Raffle' },
+  { src: 'assets/gallery/gallery-75.jpg', alt: 'Two bartenders holding bottles behind the decorated bar' },
+  { src: 'assets/gallery/gallery-76.jpg', alt: 'Two burgers with tater tots and onion rings' },
+  { src: 'assets/gallery/gallery-77.jpg', alt: 'Bloody Mary in a mason jar with bacon and pickled garnishes' },
+  { src: 'assets/gallery/gallery-78.jpg', alt: 'Bucket of Michelob Ultra on ice with the game on in the background' },
   { src: 'assets/gallery/gallery-60.jpeg', alt: 'Pool hall with multiple tables at Yesterdays Bar & Grill' },
   { src: 'assets/gallery/gallery-62.png', alt: 'Yesterdays staff smiling with liquor bottles on the patio' },
   { src: 'assets/gallery/gallery-63.jpg', alt: 'Queen of Hearts Raffle flyer, every Sunday 1-4pm' },
@@ -541,11 +547,7 @@ document.addEventListener('keydown', (e) => {
 
 // ============ ABOUT PAGE PHOTO ROTATION (changes weekly) ============
 const aboutPhotoRotation = [
-  { src: 'assets/gallery/gallery-62.png', alt: "Yesterdays staff smiling with liquor bottles on the patio" },
-  { src: 'assets/gallery/gallery-54.png', alt: 'Friends in Texas A&M jerseys sitting outside' },
-  { src: 'assets/gallery/gallery-56.png', alt: 'Two friends holding Miller High Life bottles' },
-  { src: 'assets/gallery/gallery-55.png', alt: 'Friends at the bar holding bottles' },
-  { src: 'assets/gallery/gallery-35.png', alt: 'Two friends toasting with drinks on the patio' }
+  { src: 'assets/gallery/gallery-75.jpg', alt: "Two Yesterdays bartenders holding bottles behind the decorated bar" }
 ];
 function initAboutPhotoRotation() {
   const imgEl = document.getElementById('aboutMainPhoto');
